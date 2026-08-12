@@ -84,4 +84,4 @@ downloads in month one**, sustaining a 5-star rating across 31 reviews.
 
 ---
 
-📫 **3123divyakumar@gmail.com** · [LinkedIn](https://www.linkedin.com/in/divya-kumar-681645288/)
+📫 **3123divyakumar@gmail.com** · [LinkedIn](https://www.linkedin.com/in/divya-kumar-india/)
