@@ -1,87 +1,26 @@
-## Hi, I'm Divya 👋
+# Divya Kumar
 
-Final-year **B.Tech (Electrical Engineering)** at **IIT Jodhpur**, graduating 2027.
-I build **LLM systems** — retrieval, agents, and the evaluation harnesses that prove they work.
+My focus is **backend engineering and applied AI**. At OScode Solutions, I built a voice assistant that starts speaking after the first sentence while the rest of the reply is still being generated.
 
-Currently looking for **AI/ML internships and 2027 new-grad roles**.
+I study Electrical Engineering at IIT Jodhpur and expect to graduate in July 2027. I'm available now for paid remote work from India, including full-time roles, internships and contracts.
 
----
+## Selected projects
 
-### 🔍 RAG Pipeline with Hybrid Search
-**[→ repo](https://github.com/3123divyakumar/RAG-Pipeline-with-Hybrid-Search-Over-Internal-Docs)**
+### [Document search with checked citations](https://github.com/3123divyakumar/RAG-Pipeline-with-Hybrid-Search-Over-Internal-Docs)
 
-Hybrid-retrieval RAG built **from scratch, no LangChain** — dense embeddings + BM25 fused with
-Reciprocal Rank Fusion, then cross-encoder reranking, over a 244-document corpus.
+The pipeline combines BM25 keyword matches with embeddings, reranks the results and checks each claim against its source. On 53 questions over 244 documents, hybrid search and embeddings alone both found the right source in the top five **92%** of the time. A model judge scored answer correctness at **0.83** for hybrid search and **0.80** for embeddings alone. [See the comparison and limits](https://github.com/3123divyakumar/RAG-Pipeline-with-Hybrid-Search-Over-Internal-Docs#results).
 
-| Metric | Score |
-|---|---|
-| Retrieval hit@5 | **0.92** |
-| Answer correctness | **0.83** (vs 0.80 dense-only) |
-| Faithfulness | **0.84** |
+### [Market alert engine](https://github.com/3123divyakumar/alert-engine)
 
-Measured on a **53-question golden set** with a 5-metric eval harness. Every architecture
-decision was chosen by measurement, not vibes — including a 3-way chunking comparison across
-~10K chunks where recursive beat fixed-size by 7 points.
+A Go service evaluates price rules and saves each alert with the rule state in one transaction. In a [local load test](https://github.com/3123divyakumar/alert-engine#measured) with 10,000 rules and 2,000 simulated ticks per second, it saved all **11,989 expected alerts** without duplicates. A live feed without replay can still lose ticks received just before a crash.
 
-Per-claim citation verification with an LLM-as-judge, plus a confidence-gated refusal path that
-rejected 4/4 unanswerable trap questions. FastAPI + React, single Docker image, 60 unit tests,
-and a provider swap between a local 7B and a cloud 70B on one env var.
+### [Multi-agent task orchestrator](https://github.com/3123divyakumar/multi-agent-orchestrator)
 
-`Python` `FastAPI` `ChromaDB` `BM25` `Sentence-Transformers` `Docker` `React` `Ollama` `Groq`
+A LangGraph supervisor splits a request into tasks. Specialists run independent steps in parallel, and a reviewer checks each output. [Five triggers use three levels of human approval](https://github.com/3123divyakumar/multi-agent-orchestrator/blob/main/src/orchestrator/schemas.py#L147-L153). In a small [eight-task evaluation](https://github.com/3123divyakumar/multi-agent-orchestrator#results), seven tasks finished and the reviewer caught all three deliberately introduced faults.
 
----
+## Experience
 
-### 🤖 Multi-Agent Task Orchestrator
-**[→ repo](https://github.com/3123divyakumar/multi-agent-orchestrator)**
+- **OScode Solutions · Software Development Intern** — I built Gwen's voice pipeline in Node.js and Express for nine languages. In a July 2026 test, the first sentence was ready for speech in 2.2 seconds on average. Waiting for the full reply took 3.3 seconds. Users could choose whether to save memories and delete them later.
+- **[Travel Companion](https://github.com/devlup-labs/travel_companion) · DevlUp Labs** — I built the request page in Flutter as part of a five-person team. [My commits](https://github.com/devlup-labs/travel_companion/commits?author=3123divyakumar)
 
-A supervisor–specialist–reviewer agent hierarchy on **LangGraph**. The supervisor decomposes
-tasks into cycle-checked DAGs executed as parallel wavefronts; a reviewer gate caught **3/3
-injected defects** in live evaluation.
-
-- **Human-in-the-loop:** 5 escalation triggers mapped to 4 approval levels, with fail-closed timeouts
-- **Two-tier memory:** Redis working memory + ChromaDB semantic memory with importance scoring and decay
-- **Full observability:** OpenTelemetry spans persisted to Postgres, per-token cost accounting, and record/replay with divergence diffing
-- **126 offline tests**, and it runs at **$0** on local models
-
-`LangGraph` `Python` `FastAPI` `Redis` `PostgreSQL` `ChromaDB` `OpenTelemetry` `Docker`
-
----
-
-### 💬 Gwen — Voice-First AI Companion
-*Software Development Intern (AI/ML), OScode Solutions*
-
-A voice-first mental-health companion supporting **9 Indian languages**. Cut voice response
-latency **from ~5s to 1.2s** by streaming LLM replies sentence-by-sentence into a queued TTS
-pipeline, so audio starts before the response finishes generating.
-
-Also built a consent-gated long-term memory system with importance-weighted decay and retroactive
-correction of misremembered facts.
-
-`Node.js` `Express` `MongoDB` `Three.js` `Claude` `ElevenLabs`
-
----
-
-### 🧳 Travel Companion
-**[→ Play Store](https://play.google.com/store/apps/details?id=com.devluplabs.travel_companiion)** ·
-**[→ repo](https://github.com/devlup-labs/travel_companion)** ·
-**[→ my commits](https://github.com/devlup-labs/travel_companion/commits?author=3123divyakumar)**
-
-Cross-platform trip-sharing app, built with Devlup Labs. I led the **request feature** —
-mutual-consent contact exchange and secure request handling. **400+ registered users and 175+
-downloads in month one**, sustaining a 5-star rating across 31 reviews.
-
-`Flutter` `Firebase`
-
----
-
-### Stack
-
-**Languages** — Python · C++ · JavaScript · SQL · Dart
-
-**AI/LLM** — RAG (hybrid retrieval, RRF, reranking) · Multi-agent systems · LLM-as-judge evaluation · Function calling · Embeddings & vector search
-
-**Backend** — FastAPI · Express · PostgreSQL · Redis · MongoDB · ChromaDB · Docker · OpenTelemetry
-
----
-
-📫 **3123divyakumar@gmail.com** · [LinkedIn](https://www.linkedin.com/in/divya-kumar-india/)
+[3123divyakumar@gmail.com](mailto:3123divyakumar@gmail.com) · [LinkedIn](https://www.linkedin.com/in/divya-kumar-681645288/)
